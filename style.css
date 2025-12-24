@@ -1,0 +1,250 @@
+/* --- General Styles & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth; /* Smooth scrolling for navigation links */
+}
+
+body {
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background: #2c3e50;
+    color: #fff;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- Hero Section --- */
+.hero {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/hero-bg.jpg'); /* Optional background */
+    background-size: cover;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.btn {
+    display: inline-block;
+    background: #e74c3c;
+    color: #fff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+/* --- Interactive About Section --- */
+
+/* 1. Profile Image Hover Effect */
+.profile-img {
+    display: block;
+    margin: 20px auto;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #2c3e50;
+    transition: transform 0.4s ease, border-color 0.4s ease; /* Smooth transition */
+    cursor: pointer;
+}
+
+.profile-img:hover {
+    transform: scale(1.1) rotate(5deg); /* Grows and tilts slightly on hover */
+    border-color: #e74c3c; /* Changes color to match your buttons */
+}
+
+/* 2. Text Box Interaction */
+#about p {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+#about p:hover {
+    background: #2c3e50; /* Swaps background to dark blue */
+    color: #fff;         /* Changes text to white */
+}
+/* Constant floating animation */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+/* --- Interactive Skills Progress Bars --- */
+.skills-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.skill-item {
+    margin-bottom: 20px;
+}
+
+.skill-item p {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* The background of the bar */
+.progress-bar {
+    background-color: #ddd;
+    border-radius: 20px;
+    overflow: hidden; /* Keeps the fill inside the rounded corners */
+    height: 25px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* The actual colored fill */
+.progress-fill {
+    height: 100%;
+    background-color: #2c3e50;
+    color: white;
+    text-align: right;
+    padding-right: 10px;
+    line-height: 25px;
+    font-size: 0.8rem;
+    transition: width 1s ease-in-out, background-color 0.3s; /* Animates width on load */
+}
+
+/* Interactive Hover Effect */
+.skill-item:hover .progress-fill {
+    background-color: #e74c3c; /* Changes to red on hover */
+    filter: drop-shadow(0 0 5px #e74c3c);
+}
+.profile-img {
+    animation: float 3s ease-in-out infinite; /* Applies the float animation */
+}
+/* Responsive adjustment for small screens */
+@media (max-width: 480px) {
+    .profile-img {
+        width: 150px;
+        height: 150px;
+    }
+}
+/* --- Common Section Styling --- */
+section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: #2c3e50;
+}
+
+/* --- Skills Section --- */
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.skills-list span {
+    background: #2c3e50;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+/* --- Projects Grid (Responsive) --- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid */
+    gap: 20px;
+}
+
+.project-card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.project-card img {
+    width: 100%;       /* Resizes image to fit card */
+    height: 200px;     /* Fixed height for uniformity */
+    object-fit: cover; /* Prevents image stretching */
+    border-radius: 5px;
+}
+
+/* --- Footer --- */
+footer {
+    background: #2c3e50;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+/* --- Mandatory Responsive Design (Mobile Adjustments) --- */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+    }
+
+    nav ul {
+        margin-top: 15px;
+    }
+
+    nav ul li {
+        margin: 5px 10px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
